@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>JJ | 3D互動式個人名片</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== 名片最外層 ===== -->
+  <div class="container" id="container">
+
+    <!-- 霓虹邊框 -->
+    <div class="neon-border">
+
+      <!-- 名片本體 -->
+      <div class="card" id="card">
+
+        <!-- ===== 名片正面 ===== -->
+        <div class="front">
+
+          <div class="decoration circle1"></div>
+          <div class="decoration circle2"></div>
+
+          <div class="front-content">
+
+            <!-- 個人照片 -->
+            <div class="avatar"><a href="https://imgbb.com/"><img src="https://i.ibb.co/RkZxGkzn/images.jpg" alt="images" border="0"></a>
+             
+            </div>
+
+            <!-- 姓名 -->
+            <h1 class="name">楊杰穎</h1>
+            <h3 class="english-name">JJ YANG</h3>
+
+            <div class="line"></div>
+
+            <!-- 學校 -->
+            <p class="school">國立高雄科技大學</p>
+            <p class="department">財務管理系</p>
+
+            <!-- 興趣 -->
+            <div class="tags">
+              <span>🎾 網球</span>
+              <span>📈 投資理財</span>
+              <span>✈️ 旅行</span>
+            </div>
+
+            <!-- 翻轉提示 -->
+            <p class="flip-hint">
+              ✦ 點擊名片查看更多 ✦
+            </p>
+
+          </div>
+        </div>
+
+        <!-- ===== 名片背面 ===== -->
+        <div class="back">
+
+          <div class="back-content">
+
+            <p class="small-title">
+              NICE TO MEET YOU
+            </p>
+
+            <h2>✦ ABOUT ME ✦</h2>
+
+            <!-- 自我介紹 -->
+            <p class="intro">
+              嗨！我是楊杰穎，<br>
+              就讀國立高雄科技大學財務管理系。<br>
+              喜歡打網球、探索新事物。
+            </p>
+
+            <!-- 個人聯絡資訊 -->
+           
+            <div class="info-box">
+            
+              <p>📞 0908669610</p>
+            
+              <p>
+                ✉️
+                <a
+                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jjyang0310@gmail.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="email-link"
+                  onclick="event.stopPropagation()"
+                >jjyang0310@gmail.com</a>
+              </p>
+            
+              <p>🏠 台南市東區</p>
+            
+            </div>
+
+            <p class="flip-hint">
+              ✦ 點擊名片返回正面 ✦
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+      <!-- card 結束 -->
+
+    </div>
+    <!-- neon-border 結束 -->
+
+  </div>
+  <!-- container 結束 -->
+
+
+  <!-- ===== 翻轉按鈕 ===== -->
+  <button class="flip-button" id="flipBtn">
+    ↻ 翻轉名片
+  </button>
+
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>

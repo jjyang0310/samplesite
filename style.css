@@ -1,0 +1,510 @@
+
+/* ===== 1. 整體設定 ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #08152b, #16335b, #091527);
+  color: white;
+  font-family: Arial, "Microsoft JhengHei", sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 100vh;
+  padding: 35px 15px;
+}
+
+/* ===== 2. 網頁標題 ===== */
+
+.page-title {
+  font-size: 25px;
+  letter-spacing: 4px;
+  text-align: center;
+  margin: 0;
+}
+
+.page-subtitle {
+  color: #a7c6e8;
+  font-size: 14px;
+  margin: 10px 0 35px;
+}
+
+/* ===== 3. 名片容器 ===== */
+
+.container {
+  width: 600px;
+  height: 430px;
+  max-width: 100%;
+
+  perspective: 1200px;
+
+  /* 滑鼠追蹤時的旋轉角度 */
+  --tiltX: 0deg;
+  --tiltY: 0deg;
+
+  transform:
+    rotateX(var(--tiltX))
+    rotateY(var(--tiltY));
+
+  transition: transform 0.15s ease;
+}
+
+/* ===== 4. 流動霓虹邊框 ===== */
+
+.neon-border {
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  border-radius: 25px;
+
+  background: linear-gradient(
+    45deg,
+    #00e5ff,
+    #3d6aff,
+    #bd5cff,
+    #00e5ff
+  );
+
+  background-size: 300% 300%;
+
+  animation: neonMove 5s linear infinite;
+
+  box-shadow:
+    0 0 18px rgba(0, 200, 255, 0.45),
+    0 0 35px rgba(78, 100, 255, 0.2);
+}
+
+/* 讓漸層顏色持續移動 */
+
+@keyframes neonMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ===== 5. 名片本體 ===== */
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+
+  transform-style: preserve-3d;
+
+  transition: transform 0.9s ease;
+
+  cursor: pointer;
+  border-radius: 22px;
+}
+
+/* 翻轉效果 */
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+/* ===== 6. 正反面共用設定 ===== */
+
+.front, .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  border-radius: 22px;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  overflow: hidden;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== 7. 名片正面 ===== */
+
+.front {
+  background: linear-gradient(
+    135deg,
+    #24518a,
+    #142e54,
+    #09182f
+  );
+}
+
+.front-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  padding: 20px;
+}
+
+/* 背景裝飾圓圈 */
+
+.decoration {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(108, 190, 255, 0.12);
+}
+
+.circle1 {
+  width: 280px;
+  height: 280px;
+  top: -130px;
+  right: -80px;
+}
+
+.circle2 {
+  width: 200px;
+  height: 200px;
+  bottom: -100px;
+  left: -60px;
+}
+
+.small-title {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a7d5ff;
+  margin: 0 0 14px;
+}
+
+/* ===== 8. 頭像漂浮 ===== */
+
+
+/* ===== 個人圓形頭像 ===== */
+
+.avatar {
+  width: 150px;
+  height: 150px;
+
+  /* 避免被其他排版設定擠壓 */
+  flex-shrink: 0;
+
+  /* 圓形頭像 */
+  border-radius: 50%;
+
+  /* 超出圓形範圍的照片隱藏 */
+  overflow: hidden;
+
+  /* 藍色邊框 */
+  border: 4px solid rgba(255, 255, 255, 0.8);
+
+  /* 發光效果 */
+  box-shadow: 0 0 25px rgba(112, 194, 255, 0.6);
+
+  /* 保留漂浮動畫 */
+  animation: floating 3s ease-in-out infinite;
+}
+
+/* ===== 頭像裡面的照片 ===== */
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+
+  /* 保持照片比例，不會變形 */
+  object-fit: cover;
+
+  /* 照片置中 */
+  object-position: center;
+
+  display: block;
+}
+
+
+/* ===== 9. 姓名與學校 ===== */
+
+.name {
+  font-size: 30px;
+  margin: 12px 0 3px;
+  letter-spacing: 5px;
+}
+
+.english-name {
+  font-size: 20px;
+  color: #a7d5ff;
+  letter-spacing: 4px;
+  font-weight: normal;
+  margin: 0;
+}
+
+.line {
+  width: 65px;
+  height: 2px;
+  background: #80c9ff;
+  margin: 15px 0;
+}
+
+.school {
+  font-size: 20px;
+  margin: 0;
+}
+
+.department {
+  font-size: 15px;
+  color: #b9d7f2;
+  margin: 5px 0 0;
+}
+
+/* ===== 10. 興趣標籤 ===== */
+
+.tags {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tags span {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  border-radius: 20px;
+  padding: 6px 13px;
+  font-size: 12px;
+
+  transition: 0.3s;
+}
+
+.tags span:hover {
+  background: rgba(127, 205, 255, 0.35);
+  transform: translateY(-3px);
+}
+
+.flip-hint {
+  font-size: 11px;
+  color: #9cccf2;
+  margin-top: 20px;
+  letter-spacing: 2px;
+}
+
+/* ===== 11. 名片背面 ===== */
+
+.back {
+  background: linear-gradient(
+    135deg,
+    #102847,
+    #1b426c,
+    #10243f
+  );
+
+  transform: rotateY(180deg);
+}
+
+.back-content {
+  width: 100%;
+  height: 100%;
+
+  padding: 20px 40px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+}
+
+.back h2 {
+  font-size: 22px;
+  margin: 2px 0 8px;
+  letter-spacing: 3px;
+}
+
+.intro {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #d6e8fa;
+  max-width: 470px;
+  margin: 0 0 10px;
+}
+
+.info-box {
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  border-radius: 12px;
+
+  padding: 6px 18px;
+  width: 100%;
+  max-width: 420px;
+
+  text-align: left;
+}
+
+.info-box p {
+  font-size: 15px;
+  margin: 6px 0;
+  color: #e2f0ff;
+}
+
+/* ===== 12. 技能條 ===== */
+
+.skill-title {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #9bd9ff;
+  margin: 13px 0 8px;
+}
+
+.skill {
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 7px;
+}
+
+.skill-label {
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.skill-bar {
+  width: 100%;
+  height: 7px;
+
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* 技能進度初始為0 */
+
+.skill-fill {
+  width: 0%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #30d5ff,
+    #7775ff
+  );
+
+  border-radius: 10px;
+
+  transition: width 1.5s ease;
+}
+
+
+
+/* ===== 14. 翻轉按鈕 ===== */
+
+.flip-button {
+  margin-top: 30px;
+  padding: 13px 35px;
+
+  background: linear-gradient(135deg, #4b9bdf, #2365a9);
+  color: white;
+
+  border: none;
+  border-radius: 30px;
+
+  font-size: 15px;
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 20px rgba(53, 150, 240, 0.3);
+
+  transition: 0.3s;
+}
+
+.flip-button:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 10px 30px rgba(53, 150, 240, 0.6);
+}
+
+
+
+/* ===== 16. 頁尾 ===== */
+
+.footer {
+  font-size: 11px;
+  color: #7494b8;
+  letter-spacing: 3px;
+  margin-top: 30px;
+}
+
+/* ===== 17. 手機版 ===== */
+
+@media (max-width: 650px) {
+
+  .container {
+    width: 95vw;
+    height: 480px;
+  }
+
+  .page-title {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+
+  .name {
+    font-size: 25px;
+  }
+
+  .back-content {
+    padding: 12px 18px;
+  }
+
+  .back h2 {
+    font-size: 19px;
+  }
+
+  .intro {
+    font-size: 11px;
+  }
+
+  .info-box p {
+    font-size: 10px;
+  }
+
+  .skill-title {
+    margin-top: 10px;
+  }
+
+}
+
+/* Gmail 電子郵件連結 */
+.email-link {
+  color: #e2f0ff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.email-link:hover {
+  color: #80d8ff;
+  text-shadow: 0 0 10px rgba(128, 216, 255, 0.8);
+  text-decoration: underline;
+}
